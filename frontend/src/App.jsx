@@ -6,6 +6,8 @@ import ResultDashboard from "./components/ResultDashboard";
 import HistorySidebar from "./components/HistorySidebar";
 import Toast from "./components/Toast";
 
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+
 function App() {
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -69,7 +71,7 @@ function App() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://127.0.0.1:8000/api/ocr/", {
+      const response = await fetch(`${API_URL}/api/ocr/`, {
         method: "POST",
         body: formData,
       });
